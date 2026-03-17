@@ -112,3 +112,8 @@ npm run dev            # API on :3001
 3. Comment `'Allow OpenShell cluster to VLM'` → `'...to vLLM'` (casing)
 4. Model `Qwen/Qwen3.5-9B` → `Qwen/Qwen3-9B` (doesn't exist)
 5. CLI consistency: `nemoclaw` for sandbox ops, `openclaw` for agent/TUI
+
+
+## Deployment Status
+- Vercel Deployment: In Progress
+- Timestamp: 2026-03-17 22:37:57
