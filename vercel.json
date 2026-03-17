@@ -1,12 +1,14 @@
 {
   "version": 2,
   "builds": [
+    { "src": "install.sh", "use": "@vercel/static" },
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "server.js", "use": "@vercel/node" }
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "/server.js" },
     { "src": "/webhook/(.*)", "dest": "/server.js" },
+    { "src": "/install\\.sh$", "dest": "/install.sh", "headers": { "Content-Type": "application/x-sh" } },
     { "src": "/(.*)", "dest": "/$1" }
   ],
   "env": {
