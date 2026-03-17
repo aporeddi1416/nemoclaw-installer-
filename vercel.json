@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "server.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/server.js" },
+    { "src": "/webhook/(.*)", "dest": "/server.js" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ],
+  "env": {
+    "STRIPE_SECRET_KEY":      "@stripe_secret_key",
+    "STRIPE_WEBHOOK_SECRET":  "@stripe_webhook_secret",
+    "RESEND_API_KEY":         "@resend_api_key",
+    "DATABASE_URL":           "@database_url",
+    "SITE_URL":               "@site_url"
+  }
+}

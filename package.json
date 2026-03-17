@@ -1,0 +1,32 @@
+{
+  "name": "nemoclaw-installer",
+  "version": "1.0.0",
+  "description": "One-click NVIDIA NemoClaw setup installer sold as a $29 SaaS on Vercel",
+  "type": "module",
+  "engines": {
+    "node": "18.0.0"
+  },
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "nvidia",
+    "nemoclaw",
+    "ai",
+    "agent",
+    "installer",
+    "saas"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "stripe": "^13.10.0",
+    "resend": "^2.1.0",
+    "@vercel/postgres": "^0.8.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {}
+}

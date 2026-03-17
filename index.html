@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NemoClaw Installer — $29 one-time</title>
+<meta name="description" content="One-click NVIDIA NemoClaw setup. Full local AI agent stack installed in minutes on your laptop, VPS, or Docker. $29 one-time."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --nv: #76b900;
+    --nv-d: #5a8c00;
+    --nv-light: #eaf3de;
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(118,185,0,0.4);
+    --text: #e8e8e8;
+    --text2: #888;
+    --text3: #555;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Syne', sans-serif;
+    --radius: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  /* NAV */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); z-index: 100; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; }
+  .nav-logo-icon { width: 28px; height: 28px; background: var(--nv); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .nav-logo-icon svg { width: 16px; height: 16px; fill: #fff; }
+  .nav-pill { font-family: var(--mono); font-size: 11px; background: var(--nv); color: #fff; padding: 4px 12px; border-radius: 20px; }
+
+  /* HERO */
+  .hero { max-width: 720px; margin: 0 auto; padding: 5rem 2rem 3.5rem; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--nv); border: 1px solid rgba(118,185,0,0.3); padding: 4px 12px; border-radius: 20px; margin-bottom: 1.5rem; }
+  .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--nv); }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.15; margin-bottom: 1.25rem; }
+  h1 em { font-style: normal; color: var(--nv); }
+  .hero-sub { font-size: 17px; color: var(--text2); line-height: 1.7; max-width: 560px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--nv); color: #fff; padding: 13px 26px; border-radius: var(--radius); font-family: var(--sans); font-size: 15px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: background .15s, transform .1s; }
+  .btn-primary:hover { background: var(--nv-d); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 6px; color: var(--text2); font-size: 14px; text-decoration: none; border: 1px solid var(--border); padding: 12px 20px; border-radius: var(--radius); transition: border-color .15s, color .15s; }
+  .btn-ghost:hover { border-color: var(--border-hover); color: var(--text); }
+  .hero-trust { margin-top: 2rem; display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--text3); }
+  .hero-trust span { color: var(--nv); }
+
+  /* FEATURES */
+  .section { max-width: 720px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--nv); letter-spacing: .1em; margin-bottom: 1rem; }
+  h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 2.5rem; }
+  .feature-card { background: var(--bg2); padding: 1.5rem; }
+  .feature-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--bg3); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .feature-icon svg { width: 18px; height: 18px; stroke: var(--nv); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .feature-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .feature-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+  /* TARGET CARDS */
+  .targets { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 2rem; }
+  @media (max-width: 600px) { .targets { grid-template-columns: 1fr; } }
+  .target { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; transition: border-color .15s; }
+  .target:hover { border-color: var(--border-hover); }
+  .target-tag { font-family: var(--mono); font-size: 10px; color: var(--nv); margin-bottom: 8px; }
+  .target-name { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .target-detail { font-size: 12px; color: var(--text2); }
+  .target-cmd { margin-top: 10px; background: var(--bg3); border-radius: 6px; padding: 8px 10px; font-family: var(--mono); font-size: 10px; color: #58a6ff; line-height: 1.5; word-break: break-all; }
+
+  /* PRICING */
+  .pricing-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; margin-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+  @media (max-width: 560px) { .pricing-card { grid-template-columns: 1fr; } }
+  .price { font-size: 3rem; font-weight: 700; line-height: 1; }
+  .price sup { font-size: 1.25rem; vertical-align: top; margin-top: 8px; color: var(--text2); }
+  .price-note { font-size: 13px; color: var(--text3); margin-top: 4px; font-family: var(--mono); }
+  .price-features { display: flex; flex-direction: column; gap: 8px; margin-top: 1.5rem; }
+  .pf { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text2); }
+  .pf-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--nv); flex-shrink: 0; }
+
+  /* INSTALL WIDGET — embedded */
+  .install-section { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-top: 3rem; }
+  .install-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .install-title { font-size: 16px; font-weight: 500; }
+  .install-badge { font-family: var(--mono); font-size: 10px; background: rgba(118,185,0,.12); color: var(--nv); padding: 3px 9px; border-radius: 20px; border: 1px solid rgba(118,185,0,.25); }
+
+  .target-picker { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 1.5rem; }
+  .tpick { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 10px; cursor: pointer; transition: border-color .15s; text-align: center; }
+  .tpick:hover { border-color: rgba(118,185,0,.3); }
+  .tpick.sel { border-color: var(--nv); background: rgba(118,185,0,.06); }
+  .tpick-name { font-size: 12px; font-weight: 500; color: var(--text); margin-top: 4px; }
+  .tpick-sub { font-size: 10px; color: var(--text2); }
+  .tpick-icon { font-size: 18px; }
+
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width: 500px) { .fields { grid-template-columns: 1fr; } }
+  .ifield { display: flex; flex-direction: column; gap: 4px; }
+  .ifield label { font-size: 11px; color: var(--text2); font-family: var(--mono); }
+  .ifield input { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: var(--text); font-family: var(--mono); font-size: 12px; outline: none; transition: border-color .15s; }
+  .ifield input:focus { border-color: rgba(118,185,0,.5); }
+
+  .gate-row { border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; }
+  .gate-locked-ui { text-align: center; }
+  .gate-locked-ui p { font-size: 13px; color: var(--text2); margin-bottom: 1rem; }
+  .buy-button { display: inline-flex; align-items: center; gap: 10px; background: var(--nv); color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s; }
+  .buy-button:hover { background: var(--nv-d); }
+  .buy-pill { background: rgba(255,255,255,.18); border-radius: 20px; padding: 2px 10px; font-size: 12px; }
+  .or-line { display: flex; align-items: center; gap: 8px; margin: 1rem 0; font-size: 11px; color: var(--text3); font-family: var(--mono); }
+  .or-line::before, .or-line::after { content:''; flex: 1; height: 1px; background: var(--border); }
+  .key-row-input { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .key-row-input input { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: var(--text); font-family: var(--mono); font-size: 12px; outline: none; transition: border-color .15s; }
+  .key-row-input input:focus { border-color: rgba(118,185,0,.5); }
+  .val-btn { background: transparent; color: var(--text2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; font-family: var(--mono); font-size: 11px; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s; }
+  .val-btn:hover { color: var(--text); border-color: rgba(255,255,255,.2); }
+  .key-msg { font-family: var(--mono); font-size: 11px; margin-top: 6px; display: none; padding: 3px 8px; border-radius: 4px; }
+  .key-msg.ok { display: block; color: #3fb950; background: rgba(63,185,80,.1); }
+  .key-msg.err { display: block; color: #f85149; background: rgba(248,81,73,.1); }
+
+  .install-ui { display: none; }
+  .install-ui.on { display: block; }
+
+  .prog-bar { height: 2px; background: var(--bg3); border-radius: 2px; margin-bottom: 1.25rem; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--nv); border-radius: 2px; transition: width .35s ease; }
+
+  .steps-wrap { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 1rem; }
+  .srow { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border); align-items: start; }
+  .srow:last-child { border-bottom: none; }
+  .snum { width: 18px; height: 18px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 9px; color: var(--text2); transition: all .2s; flex-shrink: 0; margin-top: 3px; font-family: var(--mono); }
+  .snum.act { background: var(--nv); border-color: var(--nv); color: #fff; }
+  .snum.done { background: #0a7c4e; border-color: #0a7c4e; color: #fff; }
+  .snum.err { background: #a32d2d; border-color: #a32d2d; color: #fff; }
+  .slabel { font-size: 11px; color: var(--text2); margin-bottom: 2px; font-family: var(--sans); }
+  .scmd { font-family: var(--mono); font-size: 10px; color: var(--text); word-break: break-all; line-height: 1.5; }
+  .stag { font-size: 9px; font-family: var(--mono); padding: 2px 6px; border-radius: 4px; white-space: nowrap; align-self: start; margin-top: 3px; }
+  .stag.fix { background: rgba(186,117,23,.15); color: #ef9f27; }
+  .stag.ok { background: rgba(99,153,34,.15); color: #97c459; }
+  .stag.warn { background: rgba(163,45,45,.15); color: #f85149; }
+
+  .terminal { background: #060606; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; max-height: 150px; overflow-y: auto; font-family: var(--mono); font-size: 10px; line-height: 1.7; color: #8b949e; margin-bottom: 1rem; }
+  .tp { color: #58a6ff; }
+  .tok { color: #3fb950; }
+  .terr { color: #f85149; }
+
+  .action-row { display: flex; align-items: center; gap: 10px; }
+  .go-btn { background: var(--nv); color: #fff; border: none; border-radius: 8px; padding: 10px 22px; font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s; }
+  .go-btn:hover:not(:disabled) { background: var(--nv-d); }
+  .go-btn:disabled { background: var(--text3); cursor: not-allowed; }
+  .rst-btn { background: transparent; color: var(--text2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-family: var(--sans); font-size: 13px; cursor: pointer; transition: color .15s; }
+  .rst-btn:hover { color: var(--text); }
+  .status-chip { display: flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 11px; color: var(--text3); margin-left: auto; }
+  .sdot { width: 7px; height: 7px; border-radius: 50%; background: var(--text3); }
+  .sdot.run { background: #d29922; animation: pulse 1s infinite; }
+  .sdot.ok { background: #3fb950; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+
+  /* FAQ */
+  .faq-list { margin-top: 2rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  details { border-bottom: 1px solid var(--border); }
+  details:last-child { border-bottom: none; }
+  summary { padding: 1rem 1.25rem; cursor: pointer; font-size: 14px; font-weight: 500; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--nv); font-size: 18px; flex-shrink: 0; }
+  details[open] summary::after { content: '−'; }
+  details p { padding: 0 1.25rem 1rem; font-size: 13px; color: var(--text2); line-height: 1.7; }
+  details code { font-family: var(--mono); font-size: 11px; background: var(--bg3); padding: 1px 5px; border-radius: 3px; color: var(--text); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-size: 12px; color: var(--text3); font-family: var(--mono); }
+  footer a { color: var(--text2); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7"/></svg></div>
+    NemoClaw
+  </a>
+  <span class="nav-pill">$29 one-time</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow"><span></span>NVIDIA NemoClaw + OpenShell + vLLM</div>
+  <h1>Your local AI agent stack,<br/><em>installed in minutes.</em></h1>
+  <p class="hero-sub">One click deploys the full NemoClaw environment — OpenShell runtime, vLLM inference, firewall rules, sandbox connection — on your laptop, VPS, or Docker. No config hell.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#install">Get started — $29 ↓</a>
+    <a class="btn-ghost" href="#how-it-works">See how it works</a>
+  </div>
+  <div class="hero-trust">
+    <span>✓</span> One-time payment &nbsp;·&nbsp;
+    <span>✓</span> License key via email &nbsp;·&nbsp;
+    <span>✓</span> All 3 targets included
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <div class="section-eyebrow">HOW IT WORKS</div>
+  <h2>Three targets, one installer</h2>
+  <p style="color:var(--text2);font-size:14px;max-width:520px">Choose where NemoClaw runs. The installer handles every step — dependencies, firewall rules, sandbox registration, and agent testing.</p>
+  <div class="targets">
+    <div class="target">
+      <div class="target-tag">TARGET 01</div>
+      <div class="target-name">Laptop / Desktop</div>
+      <div class="target-detail">macOS or Linux. curl pipe to sh. GPU optional — CPU inference supported via vLLM.</div>
+      <div class="target-cmd">curl -LsSf https://nmcl.sh/install | sh</div>
+    </div>
+    <div class="target">
+      <div class="target-tag">TARGET 02</div>
+      <div class="target-name">VPS / Cloud server</div>
+      <div class="target-detail">Ubuntu 22.04+. Runs same script remotely. Supports DigitalOcean, Hetzner, AWS EC2.</div>
+      <div class="target-cmd">ssh user@host "curl -LsSf<br/>https://nmcl.sh/install | sh"</div>
+    </div>
+    <div class="target">
+      <div class="target-tag">TARGET 03</div>
+      <div class="target-name">Docker</div>
+      <div class="target-detail">Any host with Docker. Uses official NVIDIA container toolkit. NVIDIA GPU passthrough supported.</div>
+      <div class="target-cmd">docker run --rm -it<br/>nvcr.io/nvidia/nemoclaw:latest</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="section-eyebrow">WHAT'S INCLUDED</div>
+  <h2>Everything automated</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+      <div class="feature-title">OpenShell runtime</div>
+      <div class="feature-desc">Full NVIDIA agent orchestration layer, configured and ready.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+      <div class="feature-title">vLLM inference</div>
+      <div class="feature-desc">Local LLM serving via vLLM with your chosen model (Qwen3, Nemotron, etc).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <div class="feature-title">Firewall rules</div>
+      <div class="feature-desc">UFW rules for both OpenShell cluster and Docker bridge correctly configured.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="feature-title">Sandbox + agent test</div>
+      <div class="feature-desc">Sandbox connected, agent smoke-tested, TUI launched — fully verified end to end.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+  <div class="section-eyebrow">PRICING</div>
+  <h2>Simple, one-time</h2>
+  <div class="pricing-card">
+    <div>
+      <div class="price"><sup>$</sup>29</div>
+      <div class="price-note">one-time · no subscription</div>
+      <div class="price-features">
+        <div class="pf"><span class="pf-dot"></span>License key delivered by email</div>
+        <div class="pf"><span class="pf-dot"></span>All 3 install targets (laptop, VPS, Docker)</div>
+        <div class="pf"><span class="pf-dot"></span>Lifetime access to installer updates</div>
+        <div class="pf"><span class="pf-dot"></span>OpenRouter API key integration included</div>
+        <div class="pf"><span class="pf-dot"></span>All 9 install steps automated & validated</div>
+      </div>
+    </div>
+    <div>
+      <a class="btn-primary" href="#install" style="font-size:16px;padding:14px 28px;">Buy now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL WIDGET -->
+<section class="section" id="install">
+  <div class="section-eyebrow">INSTALL</div>
+  <h2>One-click setup</h2>
+
+  <div class="install-section">
+    <div class="install-header">
+      <span class="install-title">NemoClaw installer</span>
+      <span class="install-badge">v1.0 · 9 steps</span>
+    </div>
+
+    <!-- Step 1: Pick target -->
+    <p style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:8px">1. choose target</p>
+    <div class="target-picker">
+      <div class="tpick sel" onclick="pickTarget('laptop',this)">
+        <div class="tpick-icon">💻</div>
+        <div class="tpick-name">Laptop</div>
+        <div class="tpick-sub">macOS / Linux</div>
+      </div>
+      <div class="tpick" onclick="pickTarget('vps',this)">
+        <div class="tpick-icon">🖥</div>
+        <div class="tpick-name">VPS</div>
+        <div class="tpick-sub">Ubuntu 22+</div>
+      </div>
+      <div class="tpick" onclick="pickTarget('docker',this)">
+        <div class="tpick-icon">🐳</div>
+        <div class="tpick-name">Docker</div>
+        <div class="tpick-sub">Any host</div>
+      </div>
+    </div>
+
+    <!-- Step 2: Config -->
+    <p style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:8px">2. configure</p>
+    <div class="fields">
+      <div class="ifield">
+        <label>sandbox name</label>
+        <input id="cfgSandbox" value="my-assistant" oninput="refreshPreview()"/>
+      </div>
+      <div class="ifield">
+        <label>model id</label>
+        <input id="cfgModel" value="Qwen/Qwen3-9B" oninput="refreshPreview()"/>
+      </div>
+      <div class="ifield">
+        <label>openrouter api key</label>
+        <input id="cfgKey" type="password" placeholder="sk-or-v1-..." oninput="refreshPreview()"/>
+      </div>
+      <div class="ifield">
+        <label id="hostLabel">vps host <span style="color:var(--text3)">(optional)</span></label>
+        <input id="cfgHost" placeholder="user@1.2.3.4" oninput="refreshPreview()"/>
+      </div>
+    </div>
+
+    <!-- Step 3: License gate -->
+    <p style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:8px">3. unlock with license key</p>
+    <div class="gate-row" id="gateRow">
+      <div class="gate-locked-ui" id="gateLocked">
+        <p>Purchase once — your license key is emailed instantly. Then paste it below.</p>
+        <button class="buy-button" onclick="handleBuy()">
+          Buy now <span class="buy-pill">$29</span>
+        </button>
+      </div>
+      <div class="or-line">already have a key?</div>
+      <div class="key-row-input">
+        <input id="licKey" placeholder="NMCL-XXXX-XXXX-XXXX" oninput="clearKeyMsg()"/>
+        <button class="val-btn" onclick="validateKey()">Validate</button>
+      </div>
+      <div class="key-msg" id="keyMsg"></div>
+    </div>
+
+    <!-- Install UI (hidden until unlocked) -->
+    <div class="install-ui" id="installUI">
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <div class="steps-wrap" id="stepsWrap"></div>
+      <div class="terminal" id="terminal"><span style="color:#555"># License validated — ready to install.</span></div>
+      <div class="action-row">
+        <button class="go-btn" id="goBtn" onclick="runInstall()">Install NemoClaw</button>
+        <button class="rst-btn" onclick="resetInstall()">Reset</button>
+        <div class="status-chip"><div class="sdot" id="sdot"></div><span id="stext">ready</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-eyebrow">FAQ</div>
+  <h2>Common questions</h2>
+  <div class="faq-list">
+    <details>
+      <summary>What GPU do I need?</summary>
+      <p>For full vLLM performance, an NVIDIA GPU with 8GB+ VRAM is recommended (RTX 3080, A10, etc). CPU-only inference works but is slower. The installer automatically detects your hardware and configures accordingly.</p>
+    </details>
+    <details>
+      <summary>Can I reinstall on multiple machines?</summary>
+      <p>Each $29 license covers a single installation. For team or multi-machine deployments, purchase one license per machine or contact us for a bundle.</p>
+    </details>
+    <details>
+      <summary>What models are supported?</summary>
+      <p>Any model compatible with vLLM. Defaults to <code>Qwen/Qwen3-9B</code>. Tested with <code>nvidia/nemotron-3-super-120b-a12b</code>, <code>Qwen/Qwen3-9B</code>, and other HuggingFace-compatible models.</p>
+    </details>
+    <details>
+      <summary>How does the license key work?</summary>
+      <p>After Stripe payment, a unique key is generated (<code>NMCL-XXXX-XXXX-XXXX</code>) and emailed within seconds. Paste it into the installer above. Keys are single-use and validated server-side.</p>
+    </details>
+    <details>
+      <summary>What Linux distros are supported?</summary>
+      <p>Ubuntu 22.04+, Debian 11+, and most modern distros with apt. The installer checks for Python 3.10+, git, curl, and ufw before proceeding and will prompt to install any missing dependencies.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <p>NemoClaw Installer · Not affiliated with NVIDIA Corporation · <a href="#">Terms</a> · <a href="#">Refunds</a></p>
+</footer>
+
+<script>
+// ── config ──────────────────────────────────────────────────────────
+let currentTarget = 'laptop', unlocked = false, running = false;
+let stepStates = Array(9).fill('idle');
+let sessionToken = null, windowSessionToken = null;
+
+const TARGETS = {
+  laptop: c => `curl -LsSf https://nmcl.sh/install | sh -s -- --sandbox ${c.sandbox} --model ${c.model}`,
+  vps:    c => `ssh ${c.host || 'user@your-server'} "curl -LsSf https://nmcl.sh/install | sh -s -- --sandbox ${c.sandbox}"`,
+  docker: c => `docker run --rm -it nvcr.io/nvidia/nemoclaw:latest --sandbox ${c.sandbox} --model ${c.model}`
+};
+
+const STEPS = [
+  { label: 'Install OpenShell runtime',         cmd: _  => 'curl -LsSf https://raw.githubusercontent.com/NVIDIA/OpenShell/main/install.sh | sh',                               tag: 'ok',   tt: 'verified' },
+  { label: 'Clone NemoClaw repository',         cmd: _  => 'git clone https://github.com/NVIDIA/NemoClaw.git && cd NemoClaw',                                                    tag: 'ok',   tt: 'verified' },
+  { label: 'Run NemoClaw installer',            cmd: _  => './install.sh',                                                                                                        tag: 'ok',   tt: 'verified' },
+  { label: 'Firewall — OpenShell cluster',      cmd: _  => "sudo ufw allow proto tcp from 172.18.0.0/16 to any port 8000 comment 'Allow OpenShell cluster to vLLM'",            tag: 'fix',  tt: 'typo fixed' },
+  { label: 'Firewall — Docker bridge',          cmd: _  => "sudo ufw allow proto tcp from 172.17.0.0/16 to any port 8000 comment 'Allow Docker bridge to vLLM'",                tag: 'ok',   tt: 'verified' },
+  { label: 'Set inference provider & model',    cmd: c  => `openShell inference set --provider vllm-local --model ${c.model} --no-verify`,                                       tag: 'fix',  tt: '--no-verify fixed' },
+  { label: 'Connect sandbox',                   cmd: c  => `nemoclaw ${c.sandbox} connect`,                                                                                       tag: 'fix',  tt: 'connect fixed' },
+  { label: 'Test agent',                        cmd: _  => `openclaw agent --agent main --local -m "Hello, are you running locally?" --session-id test`,                         tag: 'ok',   tt: 'verified' },
+  { label: 'Launch TUI',                        cmd: _  => 'openclaw tui',                                                                                                        tag: 'warn', tt: 'needs terminal' }
+];
+
+const SIM = [
+  ['Downloading install.sh...', 'Verifying checksum...', 'OpenShell v0.4.2 installed.'],
+  ["Cloning into 'NemoClaw'...", 'Receiving objects: 100%...', 'Done.'],
+  ['Checking Python >=3.10...', 'Installing dependencies...', 'NemoClaw installed.'],
+  ['Rule added', 'ufw: 172.18.0.0/16 → port 8000 (vLLM)'],
+  ['Rule added', 'ufw: 172.17.0.0/16 → port 8000'],
+  ['Connecting to OpenShell daemon...', 'Model set. Weights cached.'],
+  c => ['Connecting sandbox...', 'Handshake OK.', 'Sandbox registered: ' + c.sandbox],
+  ['Agent response received:', '  Hello! Yes, running locally via vLLM.', 'Session ID: test — active.'],
+  ['Launching openclaw TUI...', 'TUI ready. (Run in your terminal for full interactivity.)']
+];
+
+// ── helpers ──────────────────────────────────────────────────────────
+function getCfg() {
+  return {
+    sandbox: document.getElementById('cfgSandbox').value.trim() || 'my-assistant',
+    model:   document.getElementById('cfgModel').value.trim()   || 'Qwen/Qwen3-9B',
+    host:    document.getElementById('cfgHost').value.trim(),
+    key:     document.getElementById('cfgKey').value.trim()
+  };
+}
+
+function pickTarget(t, el) {
+  currentTarget = t;
+  document.querySelectorAll('.tpick').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('hostLabel').innerHTML =
+    t === 'vps' ? 'vps host <span style="color:#5a8c00">(required)</span>'
+                : 'vps host <span style="color:var(--text3)">(optional)</span>';
+  refreshPreview();
+}
+
+function refreshPreview() {
+  if (unlocked) renderSteps();
+}
+
+function clearKeyMsg() { document.getElementById('keyMsg').className = 'key-msg'; }
+
+function handleBuy() {
+  // Call actual Stripe Checkout API
+  const target = currentTarget || 'laptop';
+  fetch('/api/checkout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ target })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      const m = document.getElementById('keyMsg');
+      m.textContent = '✗ Checkout failed. Try again.';
+      m.className = 'key-msg err';
+      m.style.display = 'block';
+    }
+  })
+  .catch(err => {
+    console.error('Checkout error:', err);
+    const m = document.getElementById('keyMsg');
+    m.textContent = '✗ Network error. Try again.';
+    m.className = 'key-msg err';
+    m.style.display = 'block';
+  });
+}
+
+function validateKey() {
+  const k = document.getElementById('licKey').value.trim().toUpperCase();
+  const m = document.getElementById('keyMsg');
+  
+  if (!k.match(/^NMCL-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/)) {
+    m.textContent = '✗ Invalid format. Expected: NMCL-XXXX-XXXX-XXXX';
+    m.className = 'key-msg err';
+    return;
+  }
+
+  m.textContent = 'Validating...';
+  m.className = 'key-msg ok';
+
+  fetch('/api/validate-key', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key: k })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.valid) {
+      m.textContent = '✓ Valid key — installer unlocked';
+      m.className = 'key-msg ok';
+      // Store session token in memory
+      window.sessionToken = data.sessionToken;
+      window.validatedTarget = data.target;
+      setTimeout(unlock, 400);
+    } else {
+      m.textContent = `✗ ${data.error || 'Invalid key'}`;
+      m.className = 'key-msg err';
+    }
+  })
+  .catch(err => {
+    console.error('Validation error:', err);
+    m.textContent = '✗ Network error. Try again.';
+    m.className = 'key-msg err';
+  });
+}
+
+function unlock() {
+  unlocked = true;
+  document.getElementById('gateRow').style.display = 'none';
+  document.getElementById('installUI').classList.add('on');
+  renderSteps();
+}
+
+function renderSteps() {
+  const c = getCfg();
+  document.getElementById('stepsWrap').innerHTML = STEPS.map((s, i) => {
+    const st = stepStates[i];
+    const nc = st === 'active' ? 'act' : st === 'done' ? 'done' : st === 'err' ? 'err' : '';
+    const ni = st === 'done' ? '✓' : st === 'err' ? '✗' : (i + 1);
+    const cmd = s.cmd(c);
+    const tc = s.tag === 'fix' ? 'fix' : s.tag === 'warn' ? 'warn' : 'ok';
+    return `<div class="srow">
+      <div class="snum ${nc}">${ni}</div>
+      <div><div class="slabel">${s.label}</div><div class="scmd">${cmd}</div></div>
+      <span class="stag ${tc}">${s.tt}</span>
+    </div>`;
+  }).join('');
+}
+
+function tlog(msg, cls = '') {
+  const t = document.getElementById('terminal');
+  const d = document.createElement('div');
+  d.innerHTML = cls ? `<span class="t${cls}">${msg}</span>` : msg;
+  t.appendChild(d); t.scrollTop = t.scrollHeight;
+}
+
+const delay = ms => new Promise(r => setTimeout(r, ms));
+
+async function runInstall() {
+  if (running) return;
+  running = true;
+  document.getElementById('goBtn').disabled = true;
+  const c = getCfg();
+  document.getElementById('terminal').innerHTML = '';
+  tlog('Starting NemoClaw installation...', 'ok');
+  tlog(`Target: ${currentTarget.toUpperCase()} · Sandbox: ${c.sandbox}`, 'p');
+  tlog('─────────────────────────────────────', 'p');
+  document.getElementById('sdot').className = 'sdot run';
+  document.getElementById('stext').textContent = 'installing...';
+  stepStates = Array(9).fill('idle');
+
+  try {
+    // Open SSE connection to build API
+    const params = new URLSearchParams({
+      token: window.sessionToken,
+      target: currentTarget,
+      sandbox: c.sandbox,
+      model: c.model
+    });
+    
+    const eventSource = new EventSource(`/api/install-stream?${params}`);
+    let stepIndex = 0;
+
+    eventSource.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      
+      if (data.type === 'step_start') {
+        stepIndex = data.index;
+        stepStates[stepIndex] = 'active';
+        renderSteps();
+        tlog('\n$ ' + data.cmd, 'p');
+      } 
+      else if (data.type === 'log') {
+        tlog('  ' + data.line);
+        document.getElementById('progFill').style.width = Math.round((stepIndex + 0.5) / 9 * 100) + '%';
+      } 
+      else if (data.type === 'step_done') {
+        stepStates[data.index] = 'done';
+        renderSteps();
+        document.getElementById('progFill').style.width = Math.round((data.index + 1) / 9 * 100) + '%';
+      } 
+      else if (data.type === 'complete') {
+        tlog('\n✓ Installation complete!', 'ok');
+        tlog(`  nemoclaw ${c.sandbox} is live and verified.`, 'ok');
+        document.getElementById('sdot').className = 'sdot ok';
+        document.getElementById('stext').textContent = 'complete';
+        eventSource.close();
+        running = false;
+        document.getElementById('goBtn').disabled = false;
+      }
+    };
+
+    eventSource.onerror = (err) => {
+      console.error('Install stream error:', err);
+      if (stepIndex < 9) {
+        stepStates[stepIndex] = 'err';
+        renderSteps();
+      }
+      tlog('\n✗ Installation failed', 'err');
+      document.getElementById('sdot').className = 'sdot';
+      document.getElementById('stext').textContent = 'failed';
+      eventSource.close();
+      running = false;
+      document.getElementById('goBtn').disabled = false;
+    };
+  } catch (err) {
+    console.error('Install error:', err);
+    tlog('✗ Error: ' + err.message, 'err');
+    document.getElementById('sdot').className = 'sdot';
+    document.getElementById('stext').textContent = 'error';
+    running = false;
+    document.getElementById('goBtn').disabled = false;
+  }
+}
+
+function resetInstall() {
+  if (running) return;
+  stepStates = Array(9).fill('idle'); renderSteps();
+  document.getElementById('progFill').style.width = '0%';
+  document.getElementById('sdot').className = 'sdot';
+  document.getElementById('stext').textContent = 'ready';
+  document.getElementById('terminal').innerHTML = '<span style="color:#555"># Reset — ready to install again.</span>';
+  document.getElementById('goBtn').disabled = false;
+}
+
+renderSteps();
+</script>
+</body>
+</html>
